@@ -1,0 +1,550 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `473d8e98-ea71-4bae-8a4a-2a3585baff26`  
+> - **Started:** 4/20/2026, 7:15:31 AM  
+> - **Duration:** 1m 6s  
+> - **Exported:** 4/20/2026, 7:16:37 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_75981d66.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 6s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_75981d66.txt.**
+
+/tmp/prompt_75981d66.txt
+
+<details>
+<summary>59 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: pallets/jinja
+7. - Local repo: /tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_claude-opus-4.6_qdzw0m6w/repo  (read & edit files here)
+8. - Docker container: bugbash-08ab1bdf  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. ## Custom finalize function no longer receives original value types after upgrade
+12. 
+13. I just upgraded to the latest version of Jinja2 and my templates that use a custom `finalize` callback are now broken.
+14. 
+15. I have an environment configured with a finalize function that converts `None` values to empty strings — this is a pretty standard pattern to avoid showing the literal text "None" in rendered output. Before the upgrade, any variable that was `None` would render as blank. Now it renders as the text "None" instead.
+16. 
+17. For example, I have a template like:
+18. 
+19. ```
+20. {% for item in items %}|{{ item }}{% endfor %}
+21. ```
+22. 
+23. When I pass `items=(None, 1, "foo")`, I used to get `||1|foo` (with the None becoming an empty string). Now I get `|None|1|foo` — it's as if my finalize function isn't seeing the `None` value at all, and instead it's getting the string "None" already pre-converted.
+24. 
+25. This is breaking our email notification system because we have lots of optional fields that should display as blank when not set. Instead our users are now seeing the word "None" all over the place, which looks really unprofessional.
+26. 
+27. I'm running Python 3.11 on Ubuntu 22.04. I haven't changed anything else in my setup — just upgraded Jinja2. I wonder if maybe some dependency got updated too, or if there was a change in how Python's string conversion interacts with the template engine?
+28. 
+29. I tried downgrading markupsafe but that didn't help. The issue seems specific to the Jinja2 upgrade itself.
+30. 
+31. Anyone else seeing this? Is there a workaround? Maybe I need to change my finalize function to also check for the string "None" as a workaround, but that feels hacky and could mask real values.
+32. 
+33. ## Setup (if needed)
+34. ```bash
+35. docker exec bugbash-08ab1bdf bash -c "cd /repo && pip install -e ."
+36. ```
+37. 
+38. ## Testing
+39. Files are bind-mounted — edits in /tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_claude-opus-4.6_qdzw0m6w/repo are immediately visible
+40. in the container. No sync step is needed.
+41. ```bash
+42. docker exec bugbash-08ab1bdf bash -c "cd /repo && python3 -m pytest tests/test_api.py::TestExtendedAPI::test_context_finalize tests/test_api.py::TestExtendedAPI::test_finalize tests/test_api.py::TestExtendedAPI::test_no_finalize_template_data -xvs"
+43. ```
+44. 
+45. ## Workflow
+46. 1. **Explore**: Read and explore the source code at /tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_claude-opus-4.6_qdzw0m6w/repo.
+47.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+48. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+49. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_claude-opus-4.6_qdzw0m6w/repo.
+50. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+51.    docker exec bugbash-08ab1bdf bash -c "cd /repo && python3 -m pytest tests/test_api.py::TestExtendedAPI::test_context_finalize tests/test_api.py::TestExtendedAPI::test_finalize tests/test_api.py::TestExtendedAPI::test_no_finalize_template_data -xvs"
+52. 5. **Iterate** until all tests pass.
+53. 6. **Final Patch**: Run `cd /tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_claude-opus-4.6_qdzw0m6w/repo && git diff` to output the final patch.
+54. 
+55. IMPORTANT:
+56. - Only modify files necessary to fix the bug.
+57. - Do NOT refactor or change unrelated code.
+58. - Ensure ALL existing tests still pass.
+59.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 9s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_claude-opus-4.6_qdzw0m6w/repo/src.**
+
+/tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_claude-opus-4.6_qdzw0m6w/repo/src
+
+```
+jinja2
+```
+
+
+---
+
+<sub>⏱️ 14s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_claude-opus-4.6_qdzw0m6w/repo/src/jinja2.**
+
+/tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_claude-opus-4.6_qdzw0m6w/repo/src/jinja2
+
+<details>
+<summary>26 lines</summary>
+
+```
+__init__.py
+_identifier.py
+async_utils.py
+bccache.py
+compiler.py
+constants.py
+debug.py
+defaults.py
+environment.py
+exceptions.py
+ext.py
+filters.py
+idtracking.py
+lexer.py
+loaders.py
+meta.py
+nativetypes.py
+nodes.py
+optimizer.py
+parser.py
+py.typed
+runtime.py
+sandbox.py
+tests.py
+utils.py
+visitor.py
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 19s</sub>
+
+### ✅ `grep`
+
+**/tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_claude-opus-4.6_qdzw0m6w/repo/src/jinja2**
+
+"finalize" (/tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_claude-opus-4.6_qdzw0m6w/repo/src/jinja2)
+
+```
+/tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_claude-opus-4.6_qdzw0m6w/repo/src/jinja2/nativetypes.py
+/tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_claude-opus-4.6_qdzw0m6w/repo/src/jinja2/environment.py
+/tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_claude-opus-4.6_qdzw0m6w/repo/src/jinja2/compiler.py
+```
+
+
+---
+
+<sub>⏱️ 23s</sub>
+
+### ✅ `grep`
+
+**/tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_claude-opus-4.6_qdzw0m6w/repo/src/jinja2/compiler.py**
+
+"finalize" (/tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_claude-opus-4.6_qdzw0m6w/repo/src/jinja2/compiler.py)
+
+<details>
+<summary>39 matches</summary>
+
+```
+/tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_claude-opus-4.6_qdzw0m6w/repo/src/jinja2/compiler.py:1388:    def _default_finalize(value: t.Any) -> t.Any:
+/tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_claude-opus-4.6_qdzw0m6w/repo/src/jinja2/compiler.py:1389:        """The default finalize function if the environment isn't
+/tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_claude-opus-4.6_qdzw0m6w/repo/src/jinja2/compiler.py:1395:    _finalize: _FinalizeInfo | None = None
+/tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_claude-opus-4.6_qdzw0m6w/repo/src/jinja2/compiler.py:1397:    def _make_finalize(self) -> _FinalizeInfo:
+/tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_claude-opus-4.6_qdzw0m6w/repo/src/jinja2/compiler.py:1398:        """Build the finalize function to be used on constants and at
+/tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_claude-opus-4.6_qdzw0m6w/repo/src/jinja2/compiler.py:1404:            A function to finalize constant data at compile time.
+/tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_claude-opus-4.6_qdzw0m6w/repo/src/jinja2/compiler.py:1410:        if self._finalize is not None:
+/tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_claude-opus-4.6_qdzw0m6w/repo/src/jinja2/compiler.py:1411:            return self._finalize
+/tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_claude-opus-4.6_qdzw0m6w/repo/src/jinja2/compiler.py:1413:        finalize: t.Callable[..., t.Any] | None
+/tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_claude-opus-4.6_qdzw0m6w/repo/src/jinja2/compiler.py:1414:        finalize = default = self._default_finalize
+/tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_claude-opus-4.6_qdzw0m6w/repo/src/jinja2/compiler.py:1417:        if self.environment.finalize:
+/tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_claude-opus-4.6_qdzw0m6w/repo/src/jinja2/compiler.py:1418:            src = "environment.finalize("
+/tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_claude-opus-4.6_qdzw0m6w/repo/src/jinja2/compiler.py:1419:            env_finalize = self.environment.finalize
+/tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_claude-opus-4.6_qdzw0m6w/repo/src/jinja2/compiler.py:1425:                _PassArg.from_obj(env_finalize)  # type: ignore
+/tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_claude-opus-4.6_qdzw0m6w/repo/src/jinja2/compiler.py:1427:            finalize = None
+/tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_claude-opus-4.6_qdzw0m6w/repo/src/jinja2/compiler.py:1431:                def finalize(value: t.Any) -> t.Any:  # noqa: F811
+/tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_claude-opus-4.6_qdzw0m6w/repo/src/jinja2/compiler.py:1432:                    return default(env_finalize(value))
+/tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_claude-opus-4.6_qdzw0m6w/repo/src/jinja2/compiler.py:1439:                    def finalize(value: t.Any) -> t.Any:  # noqa: F811
+/tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_claude-opus-4.6_qdzw0m6w/repo/src/jinja2/compiler.py:1440:                        return default(env_finalize(self.environment, value))
+/tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_claude-opus-4.6_qdzw0m6w/repo/src/jinja2/compiler.py:1442:        self._finalize = self._FinalizeInfo(finalize, src)
+/tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_claude-opus-4.6_qdzw0m6w/repo/src/jinja2/compiler.py:1443:        return self._finalize
+/tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_claude-opus-4.6_qdzw0m6w/repo/src/jinja2/compiler.py:1453:        self, node: nodes.Expr, frame: Frame, finalize: _FinalizeInfo
+/tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_claude-opus-4.6_qdzw0m6w/repo/src/jinja2/compiler.py:1456:        convert it to constant, finalized data at compile time.
+/tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_claude-opus-4.6_qdzw0m6w/repo/src/jinja2/compiler.py:1467:        # Template data doesn't go through finalize.
+/tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_claude-opus-4.6_qdzw0m6w/repo/src/jinja2/compiler.py:1471:        return finalize.const(const)  # type: ignore
+/tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_claude-opus-4.6_qdzw0m6w/repo/src/jinja2/compiler.py:1474:        self, node: nodes.Expr, frame: Frame, finalize: _FinalizeInfo
+/tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_claude-opus-4.6_qdzw0m6w/repo/src/jinja2/compiler.py:1479:        When a custom finalize function is configured, apply type
+/tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_claude-opus-4.6_qdzw0m6w/repo/src/jinja2/compiler.py:1480:        conversion (str/escape) first so the finalize function always
+/tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_claude-opus-4.6_qdzw0m6w/repo/src/jinja2/compiler.py:1484:        if finalize.src is not None:
+/tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_claude-opus-4.6_qdzw0m6w/repo/src/jinja2/compiler.py:1485:            self.write(finalize.src)
+/tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_claude-opus-4.6_qdzw0m6w/repo/src/jinja2/compiler.py:1495:        self, node: nodes.Expr, frame: Frame, finalize: _FinalizeInfo
+/tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_claude-opus-4.6_qdzw0m6w/repo/src/jinja2/compiler.py:1502:        if finalize.src is not None:
+/tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_claude-opus-4.6_qdzw0m6w/repo/src/jinja2/compiler.py:1515:        finalize = self._make_finalize()
+/tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_claude-opus-4.6_qdzw0m6w/repo/src/jinja2/compiler.py:1524:                    # If the finalize function requires runtime context,
+/tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_claude-opus-4.6_qdzw0m6w/repo/src/jinja2/compiler.py:1526:                    finalize.const
+/tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_claude-opus-4.6_qdzw0m6w/repo/src/jinja2/compiler.py:1528:                    # finalized anyway.
+/tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_claude-opus-4.6_qdzw0m6w/repo/src/jinja2/compiler.py:1533:                const = self._output_child_to_const(child, frame, finalize)
+/tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_claude-opus-4.6_qdzw0m6w/repo/src/jinja2/compiler.py:1570:                self._output_child_pre(item, frame, finalize)
+/tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_claude-opus-4.6_qdzw0m6w/repo/src/jinja2/compiler.py:1572:                self._output_child_post(item, frame, finalize)
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 23s</sub>
+
+### ✅ `grep`
+
+**/tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_claude-opus-4.6_qdzw0m6w/repo/src/jinja2/environment.py**
+
+"finalize" (/tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_claude-opus-4.6_qdzw0m6w/repo/src/jinja2/environment.py)
+
+<details>
+<summary>6 matches</summary>
+
+```
+/tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_claude-opus-4.6_qdzw0m6w/repo/src/jinja2/environment.py:218:        `finalize`
+/tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_claude-opus-4.6_qdzw0m6w/repo/src/jinja2/environment.py:312:        finalize: t.Callable[..., t.Any] | None = None,
+/tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_claude-opus-4.6_qdzw0m6w/repo/src/jinja2/environment.py:348:        self.finalize = finalize
+/tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_claude-opus-4.6_qdzw0m6w/repo/src/jinja2/environment.py:404:        finalize: t.Callable[..., t.Any] | None = missing,
+/tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_claude-opus-4.6_qdzw0m6w/repo/src/jinja2/environment.py:1182:        finalize: t.Callable[..., t.Any] | None = None,
+/tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_claude-opus-4.6_qdzw0m6w/repo/src/jinja2/environment.py:1203:            finalize,
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 26s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_claude-opus-4.6_qdzw0m6w/repo/src/jinja2/compiler.py.**
+
+/tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_claude-opus-4.6_qdzw0m6w/repo/src/jinja2/compiler.py (lines 1470-1575)
+
+<details>
+<summary>106 lines</summary>
+
+```
+1470. 
+1471.         return finalize.const(const)  # type: ignore
+1472. 
+1473.     def _output_child_pre(
+1474.         self, node: nodes.Expr, frame: Frame, finalize: _FinalizeInfo
+1475.     ) -> None:
+1476.         """Output extra source code before visiting a child of an
+1477.         ``Output`` node.
+1478. 
+1479.         When a custom finalize function is configured, apply type
+1480.         conversion (str/escape) first so the finalize function always
+1481.         receives the string representation of the value. This ensures
+1482.         consistent behaviour regardless of the original value type.
+1483.         """
+1484.         if finalize.src is not None:
+1485.             self.write(finalize.src)
+1486. 
+1487.         if frame.eval_ctx.volatile:
+1488.             self.write("(escape if context.eval_ctx.autoescape else _str)(")
+1489.         elif frame.eval_ctx.autoescape:
+1490.             self.write("escape(")
+1491.         else:
+1492.             self.write("_str(")
+1493. 
+1494.     def _output_child_post(
+1495.         self, node: nodes.Expr, frame: Frame, finalize: _FinalizeInfo
+1496.     ) -> None:
+1497.         """Output extra source code after visiting a child of an
+1498.         ``Output`` node.
+1499.         """
+1500.         self.write(")")
+1501. 
+1502.         if finalize.src is not None:
+1503.             self.write(")")
+1504. 
+1505.     def visit_Output(self, node: nodes.Output, frame: Frame) -> None:
+1506.         # If an extends is active, don't render outside a block.
+1507.         if frame.require_output_check:
+1508.             # A top-level extends is known to exist at compile time.
+1509.             if self.has_known_extends:
+1510.                 return
+1511. 
+1512.             self.writeline("if parent_template is None:")
+1513.             self.indent()
+1514. 
+1515.         finalize = self._make_finalize()
+1516.         body: list[list[t.Any] | nodes.Expr] = []
+1517. 
+1518.         # Evaluate constants at compile time if possible. Each item in
+1519.         # body will be either a list of static data or a node to be
+1520.         # evaluated at runtime.
+1521.         for child in node.nodes:
+1522.             try:
+1523.                 if not (
+1524.                     # If the finalize function requires runtime context,
+1525.                     # constants can't be evaluated at compile time.
+1526.                     finalize.const
+1527.                     # Unless it's basic template data that won't be
+1528.                     # finalized anyway.
+1529.                     or isinstance(child, nodes.TemplateData)
+1530.                 ):
+1531.                     raise nodes.Impossible()
+1532. 
+1533.                 const = self._output_child_to_const(child, frame, finalize)
+1534.             except (nodes.Impossible, Exception):
+1535.                 # The node was not constant and needs to be evaluated at
+1536.                 # runtime. Or another error was raised, which is easier
+1537.                 # to debug at runtime.
+1538.                 body.append(child)
+1539.                 continue
+1540. 
+1541.             if body and isinstance(body[-1], list):
+1542.                 body[-1].append(const)
+1543.             else:
+1544.                 body.append([const])
+1545. 
+1546.         if frame.buffer is not None:
+1547.             if len(body) == 1:
+1548.                 self.writeline(f"{frame.buffer}.append(")
+1549.             else:
+1550.                 self.writeline(f"{frame.buffer}.extend((")
+1551. 
+1552.             self.indent()
+1553. 
+1554.         for item in body:
+1555.             if isinstance(item, list):
+1556.                 # A group of constant data to join and output.
+1557.                 val = self._output_const_repr(item)
+1558. 
+1559.                 if frame.buffer is None:
+1560.                     self.writeline("yield " + val)
+1561.                 else:
+1562.                     self.writeline(val + ",")
+1563.             else:
+1564.                 if frame.buffer is None:
+1565.                     self.writeline("yield ", item)
+1566.                 else:
+1567.                     self.newline(item)
+1568. 
+1569.                 # A node to be evaluated at runtime.
+1570.                 self._output_child_pre(item, frame, finalize)
+1571.                 self.visit(item, frame)
+1572.                 self._output_child_post(item, frame, finalize)
+1573. 
+1574.                 if frame.buffer is not None:
+1575.                     self.write(",")
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 45s</sub>
+
+### 💬 Copilot
+
+Now I can see the bug. In `_output_child_pre`, the finalize function wraps the `_str()` conversion, meaning `finalize(_str(value))` is generated instead of `_str(finalize(value))`. The finalize function receives a string instead of the original value.
+
+Let me fix the order:
+
+---
+
+<sub>⏱️ 45s</sub>
+
+### ✅ `edit`
+
+**edit the file at /tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_claude-opus-4.6_qdzw0m6w/repo/src/jinja2/compiler.py.**
+
+/tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_claude-opus-4.6_qdzw0m6w/repo/src/jinja2/compiler.py
+
+```
+File /tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_claude-opus-4.6_qdzw0m6w/repo/src/jinja2/compiler.py updated with changes.
+```
+
+
+---
+
+<sub>⏱️ 51s</sub>
+
+### 💬 Copilot
+
+Now fix `_output_child_post` to close the parentheses in the correct (reversed) order:
+
+---
+
+<sub>⏱️ 51s</sub>
+
+### ✅ `edit`
+
+**edit the file at /tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_claude-opus-4.6_qdzw0m6w/repo/src/jinja2/compiler.py.**
+
+/tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_claude-opus-4.6_qdzw0m6w/repo/src/jinja2/compiler.py
+
+```
+File /tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_claude-opus-4.6_qdzw0m6w/repo/src/jinja2/compiler.py updated with changes.
+```
+
+
+---
+
+<sub>⏱️ 56s</sub>
+
+### 💬 Copilot
+
+Now let me run the tests:
+
+---
+
+<sub>⏱️ 57s</sub>
+
+### ✅ `bash`
+
+**Run the specified tests**
+
+$ docker exec bugbash-08ab1bdf bash -c "cd /repo && python3 -m pytest tests/test_api.py::TestExtendedAPI::test_context_finalize tests/test_api.py::TestExtendedAPI::test_finalize tests/test_api.py::TestExtendedAPI::test_no_finalize_template_data -xvs"
+
+<details>
+<summary>12 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-8.3.5, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: anyio-4.9.0, timeout-2.4.0
+collecting ... collected 3 items
+
+tests/test_api.py::TestExtendedAPI::test_context_finalize PASSED
+tests/test_api.py::TestExtendedAPI::test_finalize PASSED
+tests/test_api.py::TestExtendedAPI::test_no_finalize_template_data PASSED
+
+============================== 3 passed in 0.07s ===============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 1s</sub>
+
+### 💬 Copilot
+
+All 3 tests pass. Let me verify the final diff:
+
+---
+
+<sub>⏱️ 1m 2s</sub>
+
+### ✅ `bash`
+
+**Show the final patch**
+
+$ cd /tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_claude-opus-4.6_qdzw0m6w/repo && git diff
+
+<details>
+<summary>41 lines</summary>
+
+```diff
+diff --git a/src/jinja2/compiler.py b/src/jinja2/compiler.py
+index 249bfd3..db4a847 100644
+--- a/src/jinja2/compiler.py
++++ b/src/jinja2/compiler.py
+@@ -1477,13 +1477,9 @@ class CodeGenerator(NodeVisitor):
+         ``Output`` node.
+ 
+         When a custom finalize function is configured, apply type
+-        conversion (str/escape) first so the finalize function always
+-        receives the string representation of the value. This ensures
+-        consistent behaviour regardless of the original value type.
++        conversion (str/escape) after the finalize function so that the
++        finalize function receives the original value type.
+         """
+-        if finalize.src is not None:
+-            self.write(finalize.src)
+-
+         if frame.eval_ctx.volatile:
+             self.write("(escape if context.eval_ctx.autoescape else _str)(")
+         elif frame.eval_ctx.autoescape:
+@@ -1491,17 +1487,20 @@ class CodeGenerator(NodeVisitor):
+         else:
+             self.write("_str(")
+ 
++        if finalize.src is not None:
++            self.write(finalize.src)
++
+     def _output_child_post(
+         self, node: nodes.Expr, frame: Frame, finalize: _FinalizeInfo
+     ) -> None:
+         """Output extra source code after visiting a child of an
+         ``Output`` node.
+         """
+-        self.write(")")
+-
+         if finalize.src is not None:
+             self.write(")")
+ 
++        self.write(")")
++
+     def visit_Output(self, node: nodes.Output, frame: Frame) -> None:
+         # If an extends is active, don't render outside a block.
+         if frame.require_output_check:
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 6s</sub>
+
+### 💬 Copilot
+
+The fix swaps the order of operations in the generated code from `finalize(_str(value))` to `_str(finalize(value))`, ensuring the custom `finalize` function receives the original value type (e.g., `None`) rather than a pre-converted string (`"None"`). All 3 tests pass.
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>
