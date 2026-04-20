@@ -1476,14 +1476,9 @@ class CodeGenerator(NodeVisitor):
         """Output extra source code before visiting a child of an
         ``Output`` node.
 
-        When a custom finalize function is configured, apply type
-        conversion (str/escape) first so the finalize function always
-        receives the string representation of the value. This ensures
-        consistent behaviour regardless of the original value type.
+        Finalize values before applying ``str()`` or ``escape()`` so
+        the callback sees the expression's original type.
         """
-        if finalize.src is not None:
-            self.write(finalize.src)
-
         if frame.eval_ctx.volatile:
             self.write("(escape if context.eval_ctx.autoescape else _str)(")
         elif frame.eval_ctx.autoescape:
@@ -1491,16 +1486,19 @@ class CodeGenerator(NodeVisitor):
         else:
             self.write("_str(")
 
+        if finalize.src is not None:
+            self.write(finalize.src)
+
     def _output_child_post(
         self, node: nodes.Expr, frame: Frame, finalize: _FinalizeInfo
     ) -> None:
         """Output extra source code after visiting a child of an
         ``Output`` node.
         """
-        self.write(")")
-
         if finalize.src is not None:
             self.write(")")
+
+        self.write(")")
 
     def visit_Output(self, node: nodes.Output, frame: Frame) -> None:
         # If an extends is active, don't render outside a block.
