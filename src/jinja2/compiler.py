@@ -1461,14 +1461,19 @@ class CodeGenerator(NodeVisitor):
         """
         const = node.as_const(frame.eval_ctx)
 
+        # Template data doesn't go through finalize.
+        if isinstance(node, nodes.TemplateData):
+            if frame.eval_ctx.autoescape:
+                const = escape(const)
+
+            return str(const)
+
+        const = finalize.const(const)  # type: ignore
+
         if frame.eval_ctx.autoescape:
             const = escape(const)
 
-        # Template data doesn't go through finalize.
-        if isinstance(node, nodes.TemplateData):
-            return str(const)
-
-        return finalize.const(const)  # type: ignore
+        return str(const)
 
     def _output_child_pre(
         self, node: nodes.Expr, frame: Frame, finalize: _FinalizeInfo
@@ -1476,14 +1481,9 @@ class CodeGenerator(NodeVisitor):
         """Output extra source code before visiting a child of an
         ``Output`` node.
 
-        When a custom finalize function is configured, apply type
-        conversion (str/escape) first so the finalize function always
-        receives the string representation of the value. This ensures
-        consistent behaviour regardless of the original value type.
+        A custom finalize function should receive the original runtime
+        value before Jinja converts it to a string or applies escaping.
         """
-        if finalize.src is not None:
-            self.write(finalize.src)
-
         if frame.eval_ctx.volatile:
             self.write("(escape if context.eval_ctx.autoescape else _str)(")
         elif frame.eval_ctx.autoescape:
@@ -1491,16 +1491,19 @@ class CodeGenerator(NodeVisitor):
         else:
             self.write("_str(")
 
+        if finalize.src is not None:
+            self.write(finalize.src)
+
     def _output_child_post(
         self, node: nodes.Expr, frame: Frame, finalize: _FinalizeInfo
     ) -> None:
         """Output extra source code after visiting a child of an
         ``Output`` node.
         """
-        self.write(")")
-
         if finalize.src is not None:
             self.write(")")
+
+        self.write(")")
 
     def visit_Output(self, node: nodes.Output, frame: Frame) -> None:
         # If an extends is active, don't render outside a block.
