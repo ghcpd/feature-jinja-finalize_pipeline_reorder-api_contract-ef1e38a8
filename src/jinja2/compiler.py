@@ -1476,20 +1476,19 @@ class CodeGenerator(NodeVisitor):
         """Output extra source code before visiting a child of an
         ``Output`` node.
 
-        When a custom finalize function is configured, apply type
-        conversion (str/escape) first so the finalize function always
-        receives the string representation of the value. This ensures
-        consistent behaviour regardless of the original value type.
+        Apply type conversion (str/escape) around the finalize call so
+        the finalize function always receives the original value type,
+        and the final result is converted to a string for output.
         """
-        if finalize.src is not None:
-            self.write(finalize.src)
-
         if frame.eval_ctx.volatile:
             self.write("(escape if context.eval_ctx.autoescape else _str)(")
         elif frame.eval_ctx.autoescape:
             self.write("escape(")
         else:
             self.write("_str(")
+
+        if finalize.src is not None:
+            self.write(finalize.src)
 
     def _output_child_post(
         self, node: nodes.Expr, frame: Frame, finalize: _FinalizeInfo
