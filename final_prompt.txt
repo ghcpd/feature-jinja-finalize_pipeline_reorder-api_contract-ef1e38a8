@@ -1,0 +1,58 @@
+You are an expert software engineer working in a repository to fix a reported issue.
+
+Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+
+## Repository
+- Repo: pallets/jinja
+- Local repo: /tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_gpt-5.4_wheahckc/repo  (read & edit files here)
+- Docker container: bugbash-fa4cdaa9  (test here, repo mounted at /repo)
+
+## Problem Statement
+## Custom finalize function no longer receives original value types after upgrade
+
+I just upgraded to the latest version of Jinja2 and my templates that use a custom `finalize` callback are now broken.
+
+I have an environment configured with a finalize function that converts `None` values to empty strings — this is a pretty standard pattern to avoid showing the literal text "None" in rendered output. Before the upgrade, any variable that was `None` would render as blank. Now it renders as the text "None" instead.
+
+For example, I have a template like:
+
+```
+{% for item in items %}|{{ item }}{% endfor %}
+```
+
+When I pass `items=(None, 1, "foo")`, I used to get `||1|foo` (with the None becoming an empty string). Now I get `|None|1|foo` — it's as if my finalize function isn't seeing the `None` value at all, and instead it's getting the string "None" already pre-converted.
+
+This is breaking our email notification system because we have lots of optional fields that should display as blank when not set. Instead our users are now seeing the word "None" all over the place, which looks really unprofessional.
+
+I'm running Python 3.11 on Ubuntu 22.04. I haven't changed anything else in my setup — just upgraded Jinja2. I wonder if maybe some dependency got updated too, or if there was a change in how Python's string conversion interacts with the template engine?
+
+I tried downgrading markupsafe but that didn't help. The issue seems specific to the Jinja2 upgrade itself.
+
+Anyone else seeing this? Is there a workaround? Maybe I need to change my finalize function to also check for the string "None" as a workaround, but that feels hacky and could mask real values.
+
+## Setup (if needed)
+```bash
+docker exec bugbash-fa4cdaa9 bash -c "cd /repo && pip install -e ."
+```
+
+## Testing
+Files are bind-mounted — edits in /tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_gpt-5.4_wheahckc/repo are immediately visible
+in the container. No sync step is needed.
+```bash
+docker exec bugbash-fa4cdaa9 bash -c "cd /repo && python3 -m pytest tests/test_api.py::TestExtendedAPI::test_context_finalize tests/test_api.py::TestExtendedAPI::test_finalize tests/test_api.py::TestExtendedAPI::test_no_finalize_template_data -xvs"
+```
+
+## Workflow
+1. **Explore**: Read and explore the source code at /tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_gpt-5.4_wheahckc/repo.
+   Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+2. **Root Cause**: Analyze the problem statement to identify the root cause.
+3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_gpt-5.4_wheahckc/repo.
+4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+   docker exec bugbash-fa4cdaa9 bash -c "cd /repo && python3 -m pytest tests/test_api.py::TestExtendedAPI::test_context_finalize tests/test_api.py::TestExtendedAPI::test_finalize tests/test_api.py::TestExtendedAPI::test_no_finalize_template_data -xvs"
+5. **Iterate** until all tests pass.
+6. **Final Patch**: Run `cd /tmp/bugbash_feature-jinja-finalize_pipeline_reorder-api_contract-ef1e38a8_gpt-5.4_wheahckc/repo && git diff` to output the final patch.
+
+IMPORTANT:
+- Only modify files necessary to fix the bug.
+- Do NOT refactor or change unrelated code.
+- Ensure ALL existing tests still pass.
